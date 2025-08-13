@@ -75,10 +75,9 @@ async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE):
     return ConversationHandler.END
 
 if __name__ == '__main__':
-    import os
-
-BOT_TOKEN = os.environ.get(" 8238931011:AAFoBHwKSo81pUYEm6W7uCnp92ZlBwGUvL0")
-app = ApplicationBuilder().token( 8238931011:AAFoBHwKSo81pUYEm6W7uCnp92ZlBwGUvL0).build()
+   import os
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
+app = ApplicationBuilder().token(BOT_TOKEN).build()
 
     conv_handler = ConversationHandler(
         entry_points=[CommandHandler('start', start)],
@@ -95,5 +94,6 @@ app = ApplicationBuilder().token( 8238931011:AAFoBHwKSo81pUYEm6W7uCnp92ZlBwGUvL0
     app.add_handler(conv_handler)
     print("Bot is running...")
     app.run_polling()
+
 
 
